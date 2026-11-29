@@ -751,5 +751,46 @@
     ],
     "hook_strategy": "Open with the striking productivity statistic (92% vs 69%) to highlight the impact of choosing the right AI tool, then segue into the curated roundup.",
     "evidence_facts": 10
+  },
+  {
+    "title": "Migrate Pipedream Workflows to Zapier Before the March 31, 2027 Deadline",
+    "original_title": "Pipedream Workflows is shutting down: How to export workflows and move to Zapier",
+    "link": "https://zapier.com/blog/pipedream-workflows",
+    "post_url": "https://aitoolnotes.blogspot.com/2026/11/migrate-pipedream-workflows-to-zapier.html",
+    "source": "Zapier AI",
+    "labels": [
+      "AI Updates",
+      "Pipedream workflow migration",
+      "Zapier AI builder",
+      "export Pipedream workflows",
+      "Pipedream shutdown 2027"
+    ],
+    "published": "Wed, 25 Nov 2026 05:00:00 GMT",
+    "published_at": "2026-11-29T23:56:40.597004+00:00",
+    "quality_score": 8.25,
+    "engagement_score": 7.0,
+    "editorial_score": 8.33,
+    "article_type": "news_explainer",
+    "search_intent": "How to migrate Pipedream workflows to Zapier after shutdown",
+    "primary_keyword": "Pipedream workflow migration",
+    "secondary_keywords": [
+      "Zapier AI builder",
+      "export Pipedream workflows",
+      "Pipedream shutdown 2027",
+      "rebuild Zapier Zaps"
+    ],
+    "commercial_intent": "low",
+    "evergreen_potential": 7,
+    "useful_angle": "A practical, deadline‑driven migration checklist that combines Pipedream’s export limitations with Zapier’s AI‑assisted rebuilding options, plus a concise FAQ.",
+    "content_gap": "While the source lists the steps, there is no unified, reader‑friendly guide that packages the timeline, export limits, credential re‑connection checklist, and AI‑builder prompts into a single article.",
+    "reader_questions": [
+      "When exactly do Pipedream Workflows and String stop running?",
+      "What does the Pipedream export include and exclude?",
+      "How can I rebuild a workflow as a Zap using Zapier's AI tools?",
+      "Do I need to manually reconnect all my apps in Zapier?",
+      "What happens to my Pipedream subscription and refunds?"
+    ],
+    "hook_strategy": "Open with the hard deadline – March 31, 2027 – and the irreversible data deletion on April 30, emphasizing the risk of lost automation and credentials.",
+    "evidence_facts": 11
   }
 ]
