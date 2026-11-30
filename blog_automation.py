@@ -66,6 +66,9 @@ from seo_utils import (
     seo_headline_score,
 )
 
+from google_indexing import notify_search_engines, add_urls_to_sitemap
+from social_syndication import syndicate_post, save_syndication_log
+
 
 # ---------------------------------------------------------------------------
 # CONFIG
@@ -84,11 +87,11 @@ POSTED_FILE = os.path.join(BASE_DIR, "posted_titles.json")
 TOKEN_FILE = os.path.join(BASE_DIR, "token.json")
 CREDS_FILE = os.path.join(BASE_DIR, "credentials.json")
 
-MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "3"))
+MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "5"))
 
 # Evaluate more stories before selecting winners.
-RAW_CANDIDATE_LIMIT = 50
-MAX_EDITORIAL_CANDIDATES = 24
+RAW_CANDIDATE_LIMIT = 80
+MAX_EDITORIAL_CANDIDATES = 30
 
 INTERNAL_LINKS_PER_POST = 3
 
@@ -105,7 +108,7 @@ MAX_REWRITE_ATTEMPTS = 1
 # Deterministic pre-filter caps how many candidates reach expensive
 # editorial AI calls. MAX_EDITORIAL_CANDIDATES stays as the older/looser
 # cap used elsewhere; this is a stricter AI-call budget on top of it.
-MAX_AI_EDITORIAL_CANDIDATES = 10
+MAX_AI_EDITORIAL_CANDIDATES = 15
 
 MAX_SOURCE_FACTS = 12
 MAX_EVIDENCE_CHARS_PER_FACT = 300
@@ -3348,6 +3351,7 @@ def main(argv=None):
     )
 
     published_this_run = 0
+    syndication_results = []
 
     # -----------------------------------------------------------------------
     # WRITE -> CHECK -> REVISE -> ENRICH -> PUBLISH
@@ -3774,6 +3778,28 @@ def main(argv=None):
 
             published_this_run += 1
 
+            # -----------------------------------------------------------
+            # SEARCH ENGINE INDEXING & SOCIAL SYNDICATION
+            # -----------------------------------------------------------
+            try:
+                notify_search_engines(post_url)
+            except Exception as idx_err:
+                print(f"  [Indexing] Non-fatal: {idx_err}")
+
+            try:
+                summary_text = brief.get("useful_angle", "")
+                keywords_list = brief.get("secondary_keywords", [])
+                synd_result = syndicate_post(
+                    headline,
+                    post_url,
+                    summary=summary_text,
+                    keywords=keywords_list,
+                    article_html=article,
+                )
+                syndication_results.append(synd_result)
+            except Exception as synd_err:
+                print(f"  [Syndication] Non-fatal: {synd_err}")
+
             time.sleep(3)
 
         except Exception as e:
@@ -3783,6 +3809,24 @@ def main(argv=None):
             )
 
             continue
+
+    # Save syndication log at end of run
+    if syndication_results:
+        try:
+            save_syndication_log(syndication_results)
+        except Exception as log_err:
+            print(f"  [Syndication Log] Non-fatal: {log_err}")
+
+    # Commit sitemap changes
+    if published_this_run > 0 and not args.dry_run:
+        try:
+            new_urls = [
+                p["post_url"] for p in posted[-published_this_run:]
+                if p.get("post_url")
+            ]
+            add_urls_to_sitemap(new_urls)
+        except Exception as sm_err:
+            print(f"  [Sitemap Update] Non-fatal: {sm_err}")
 
     print(
         f"\nDone. Published "

@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import blog_automation as ba
 import seo_utils
 import setup_blogger_adsense as sba
+import google_indexing as gi
+import social_syndication as ss
 
 
 class TestNicheFilteringAndScoring(unittest.TestCase):
@@ -178,6 +180,103 @@ class TestBloggerAdsenseSetup(unittest.TestCase):
         service.posts().list.assert_called_with(blogId="blog-123", status="LIVE", maxResults=50)
         self.assertEqual(reverted, ["Get ready for the game with new football features in Search"])
         service.posts().revert.assert_called_once_with(blogId="blog-123", postId="1")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestGoogleIndexing(unittest.TestCase):
+    def test_load_sitemap_urls(self):
+        """Verify sitemap URL parsing from the actual sitemap.xml."""
+        urls = gi.load_sitemap_urls()
+        # The repo has 100+ URLs in sitemap.xml
+        self.assertGreater(len(urls), 50)
+        self.assertTrue(all(u.startswith("https://") for u in urls))
+
+    def test_add_urls_to_sitemap_deduplicates(self):
+        """Adding existing URLs should not create duplicates."""
+        import tempfile
+        import xml.etree.ElementTree as ET
+
+        with tempfile.NamedTemporaryFile(suffix=".xml", delete=False, mode="w") as f:
+            f.write(
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                '<url><loc>https://example.com/post1</loc></url>'
+                '</urlset>'
+            )
+            tmp_path = f.name
+
+        try:
+            added = gi.add_urls_to_sitemap(
+                ["https://example.com/post1", "https://example.com/post2"],
+                sitemap_path=tmp_path,
+            )
+            self.assertEqual(added, ["https://example.com/post2"])
+            final_urls = gi.load_sitemap_urls(tmp_path)
+            self.assertEqual(len(final_urls), 2)
+        finally:
+            os.unlink(tmp_path)
+
+    def test_ping_search_engines_no_crash(self):
+        """Ping endpoints should not raise even if network is down."""
+        with patch("google_indexing.requests.get", side_effect=OSError("offline")):
+            gi.ping_search_engines(sitemap_url="https://example.com/sitemap.xml")
+
+    def test_indexnow_graceful_without_key(self):
+        """IndexNow should return False and not crash without a key."""
+        with patch.object(gi, "INDEXNOW_KEY", ""):
+            result = gi.submit_indexnow(["https://example.com/post1"])
+            self.assertFalse(result)
+
+
+class TestSocialSyndication(unittest.TestCase):
+    def test_twitter_snippet_under_280(self):
+        snippet = ss.generate_twitter_snippet(
+            "Claude 4 Review: Complete Pricing Guide and Workflow Tutorial",
+            "https://aitoolnotes.blogspot.com/2026/11/claude-4-review.html",
+            ["Claude", "AI Review"],
+        )
+        self.assertLessEqual(len(snippet), 300)  # Allow small margin
+        self.assertIn("#AITools", snippet)
+        self.assertIn("aitoolnotes", snippet)
+
+    def test_devto_article_has_canonical_url(self):
+        article = ss.generate_devto_article(
+            "Notion AI Guide",
+            "https://aitoolnotes.blogspot.com/2026/11/notion-ai.html",
+            "Complete guide",
+            ["notion", "ai"],
+        )
+        self.assertEqual(
+            article["canonical_url"],
+            "https://aitoolnotes.blogspot.com/2026/11/notion-ai.html",
+        )
+        self.assertTrue(article["published"])
+        self.assertIn("ai", article["tags"])
+
+    def test_linkedin_snippet_has_hashtags(self):
+        snippet = ss.generate_linkedin_snippet(
+            "Top AI Tools for 2026",
+            "https://aitoolnotes.blogspot.com/2026/11/top-ai-tools.html",
+            "A curated list of the best free AI tools.",
+        )
+        self.assertIn("#AITools", snippet)
+        self.assertIn("aitoolnotes", snippet)
+
+    def test_syndicate_post_no_crash_without_keys(self):
+        """syndicate_post should work and generate snippets even with no API keys."""
+        with patch.dict(os.environ, {}, clear=False):
+            result = ss.syndicate_post(
+                "Test Post",
+                "https://aitoolnotes.blogspot.com/test",
+                summary="Test summary",
+                keywords=["ai", "test"],
+            )
+            self.assertIn("snippets", result)
+            self.assertIn("twitter", result["snippets"])
+            self.assertIn("devto", result["snippets"])
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@ permissions:
 
 on:
   schedule:
-    # Run twice daily for fresh AI tool coverage without spam-level volume.
-    - cron: "0 6,18 * * *"
+    # Run 3x daily for maximum coverage and Google freshness signals.
+    - cron: "0 4,12,20 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,10 +16,15 @@ on:
       max_posts:
         description: "Maximum posts to publish this run"
         required: false
-        default: "2"
+        default: "5"
         type: string
       setup_adsense_pages:
         description: "Create missing AdSense trust pages & revert off-topic posts to draft"
+        required: false
+        default: false
+        type: boolean
+      bulk_index:
+        description: "Submit ALL existing posts to Google/Bing for indexing (one-time catch-up)"
         required: false
         default: false
         type: boolean
@@ -58,11 +63,27 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: python setup_blogger_adsense.py --cleanup-offtopic
 
+      - name: Bulk index all existing posts (optional one-time)
+        if: ${{ inputs.bulk_index }}
+        env:
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: python google_indexing.py --bulk-index
+
       - name: Run blog automation
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           BLOG_ID: ${{ secrets.BLOG_ID }}
-          MAX_POSTS_PER_RUN: ${{ inputs.max_posts || '2' }}
+          MAX_POSTS_PER_RUN: ${{ inputs.max_posts || '5' }}
+          # Indexing & syndication secrets
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+          # Affiliate secrets
           AFFILIATE_NOTION_URL: ${{ secrets.AFFILIATE_NOTION_URL }}
           AFFILIATE_JASPER_URL: ${{ secrets.AFFILIATE_JASPER_URL }}
           AFFILIATE_MURF_URL: ${{ secrets.AFFILIATE_MURF_URL }}
@@ -83,15 +104,11 @@ jobs:
             python blog_automation.py --max-posts "${MAX_POSTS_PER_RUN}"
           fi
 
-      - name: Commit updated posted_titles.json
+      - name: Commit updated files
         if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -f posted_titles.json ]; then
-            git add posted_titles.json
-            git diff --quiet --cached || git commit -m "Update posted titles [skip ci]"
-            git push
-          else
-            echo "No posted_titles.json yet, nothing to commit."
-          fi
+          git add posted_titles.json sitemap.xml syndication_logs/ 2>/dev/null || true
+          git diff --quiet --cached || git commit -m "Update posted titles, sitemap & syndication [skip ci]"
+          git push
