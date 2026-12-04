@@ -10,7 +10,17 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for presentation slides",
+    "keyword": "best free ai tool for image generation",
+    "word_count": 7,
+    "intent_type": "commercial",
+    "intent_score": 4.7,
+    "cluster": "ai_image_design",
+    "cluster_name": "AI Image & Design Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best free ai tool for resume building",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
@@ -20,7 +30,7 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for image generation",
+    "keyword": "best free ai tool for landscape design",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
@@ -40,23 +50,13 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for clipping videos",
+    "keyword": "best free ai tool for interior design",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
-    "cluster": "ai_automation",
-    "cluster_name": "AI Automation & Workflows",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
-    "existing_overlap": null
-  },
-  {
-    "keyword": "best free ai tool for studying",
-    "word_count": 6,
-    "intent_type": "commercial",
-    "intent_score": 4.7,
-    "cluster": "ai_automation",
-    "cluster_name": "AI Automation & Workflows",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "cluster": "ai_image_design",
+    "cluster_name": "AI Image & Design Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
     "existing_overlap": null
   },
   {
