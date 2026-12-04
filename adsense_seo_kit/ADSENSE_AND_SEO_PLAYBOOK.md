@@ -38,10 +38,15 @@ Go to **Blogger Dashboard → Settings**:
      - Home page: `all`
      - Archive and search pages: `noindex, noodp` (prevents duplicate-content index bloat!)
      - Post and pages: `all`
-5. **Theme Schema**: In **Theme → Edit HTML**, paste the contents of `adsense_seo_kit/blogger_theme_seo_head.xml` right before `</head>` to enable `Article` JSON-LD structured data and Open Graph tags.
+5. **Theme Schema, GA4 & Core Web Vitals Fixes (Detected in Live Site Audit)**:
+   - **Remove Monetag (`quge5.com`)**: Live HTML currently loads `<meta name="monetag" ...>` and `<script src="https://quge5.com/88/tag.min.js"/>` alongside Google AdSense (`ca-pub-6698550299839243`). Remove both from **Theme → Edit HTML** immediately to prevent Core Web Vitals slowdowns, intrusive-ad ranking demotions, and AdSense policy conflicts.
+   - **Install GA4 + Per-Post Meta Descriptions**: Paste `adsense_seo_kit/blogger_theme_seo_head.xml` right before `</head>` (replacing `G-XXXXXXXXXX` with your GA4 Measurement ID). This fixes missing `<meta name="description">` on individual post pages and adds `TechArticle` + `BreadcrumbList` JSON-LD.
+   - **Fix `<h1>` Heading Hierarchy**: In **Theme → Edit HTML**, change the post title `<h3 class='post-title'>` to `<h1 class='post-title'>` on post pages (`<b:if cond='data:view.isPost'>`), and change the navbar blog brand from `<h1>` to `<span>` on post pages so every article has one proper `<h1>`.
+   - **Link Trust Pages in Theme Navigation / Footer**: Add visible links to `/p/about.html`, `/p/contact.html`, `/p/privacy-policy.html`, and `/p/terms-editorial-disclosure.html` in your Blogger Header/Footer layout widget.
 6. **Google Search Console**:
-   - Verify your blog property in Google Search Console.
-   - Submit `sitemap.xml` and `atom.xml?redirect=false&start-index=1&max-results=500`.
+   - Verify your blog property (`https://aitoolnotes.blogspot.com/`) in Google Search Console.
+   - Submit `https://aitoolnotes.blogspot.com/sitemap.xml`.
+   - To let `seo_growth_engine.py` track impressions/clicks/CTR automatically, export Search Console `Queries.csv` and `Pages.csv` into `analytics_exports/` (or grant your service account Read access and set `GSC_SITE_URL`).
 7. **Monetization (`ads.txt`)**:
    - Once AdSense gives your publisher ID (`pub-XXXXXXXXXXXXXXXX`), enable **Custom ads.txt** in Blogger Settings and paste:
      ```txt

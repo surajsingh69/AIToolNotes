@@ -1,15 +1,29 @@
 <!-- Paste inside Blogger Theme -> Edit HTML right before </head> -->
+<!-- 1) Replace G-XXXXXXXXXX with your GA4 Measurement ID to enable Google Analytics 4 -->
+<script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX'/>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- 2) Per-post unique meta description, Open Graph, TechArticle + BreadcrumbList JSON-LD -->
 <b:if cond='data:view.isPost'>
   <meta expr:content='data:post.snippet' name='description'/>
   <meta expr:content='data:post.title' property='og:title'/>
   <meta expr:content='data:post.snippet' property='og:description'/>
   <meta expr:content='data:post.url.canonical' property='og:url'/>
   <meta content='article' property='og:type'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:post.title' name='twitter:title'/>
+  <meta expr:content='data:post.snippet' name='twitter:description'/>
   <script type='application/ld+json'>
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "<data:post.title.jsonEscaped/>",
+    "description": "<data:post.snippet.jsonEscaped/>",
     "datePublished": "<data:post.timestampISO8601/>",
     "dateModified": "<data:post.lastUpdatedISO8601/>",
     "mainEntityOfPage": {
@@ -18,12 +32,34 @@
     },
     "author": {
       "@type": "Organization",
-      "name": "AIToolNotes Editorial Team"
+      "name": "AIToolNotes Editorial Team",
+      "url": "https://aitoolnotes.blogspot.com/p/about.html"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AIToolNotes"
+      "name": "AIToolNotes",
+      "url": "https://aitoolnotes.blogspot.com/"
     }
+  }
+  </script>
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://aitoolnotes.blogspot.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "<data:post.title.jsonEscaped/>",
+        "item": "<data:post.url.canonical/>"
+      }
+    ]
   }
   </script>
 </b:if>

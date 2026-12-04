@@ -108,7 +108,98 @@ OFF_TOPIC_PENALTY_TERMS: tuple[str, ...] = (
     "weekly roundup",
     "job opening",
     "hiring",
+    "invoicing software",
+    "payroll software",
+    "bookkeeping",
+    "crypto",
+    "cryptocurrency",
+    "credit card processing",
+    "calendar apps",
+    "to do list apps",
+    "crm software",
+    "video conferencing",
+    "google meet vs",
+    "note-taking apps",
 )
+
+TOPICAL_CLUSTERS: dict[str, dict] = {
+    "ai_automation": {
+        "name": "AI Automation & Workflows",
+        "label": "AI Automation",
+        "pillar_title": "n8n vs Make vs Zapier: Which Automation Tool Is Right for You",
+        "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+        "keywords": (
+            "zapier", "n8n", "make", "pipedream", "automation", "workflow",
+            "agent", "agents", "vps", "webhook", "integration", "trigger",
+        ),
+    },
+    "ai_coding": {
+        "name": "AI Coding & Developer Tools",
+        "label": "AI Coding",
+        "pillar_title": "Best Free AI Coding Assistants 2026: Top 10 Tools for Developers",
+        "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
+        "keywords": (
+            "coding", "coding agent", "coding agents", "code", "developer",
+            "developers", "copilot", "codex", "claude code", "cursor",
+            "api", "sdk", "github", "cloudflare", "ide", "debugging",
+            "reviewer", "programming",
+        ),
+    },
+    "ai_writing_marketing": {
+        "name": "AI Writing, SEO & Marketing",
+        "label": "AI Writing & SEO",
+        "pillar_title": "Free AI Marketing Tools 2026",
+        "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-marketing-tools-2026-best-picks.html",
+        "keywords": (
+            "writing", "writer", "writers", "grammar", "seo", "blogger",
+            "blog", "copywriter", "copywriters", "marketing", "email",
+            "social media", "content", "document management", "notion",
+            "productivity", "resume", "presentation", "slides",
+        ),
+    },
+    "ai_video_audio": {
+        "name": "AI Video, Voice & Audio",
+        "label": "AI Video & Voice",
+        "pillar_title": "Best Free AI Video Generator 2026: Top Picks",
+        "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-video-generator-2026-top_01999763042.html",
+        "keywords": (
+            "video", "voice", "audio", "tts", "text-to-speech", "speech",
+            "heygen", "synthesia", "elevenlabs", "murf", "runway", "capcut",
+            "avatar", "podcast", "music", "script to video", "thumbnail",
+        ),
+    },
+    "ai_image_design": {
+        "name": "AI Image & Design Tools",
+        "label": "AI Design & Images",
+        "pillar_title": "Free AI Image Generator: Best Tools Compared 2026",
+        "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
+        "keywords": (
+            "image", "images", "design", "designer", "designers", "comfyui",
+            "automatic1111", "stable diffusion", "midjourney", "dall-e",
+            "diffusion", "thumbnail", "photo", "graphics", "multimodal",
+        ),
+    },
+    "ai_tools_hub": {
+        "name": "Free AI Tools by Role & Industry",
+        "label": "Free AI Tools",
+        "pillar_title": "Best Free AI Tools 2026: Top 50+ No-Cost AI Assistants Tested This Year",
+        "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-tools-2026-top-50-no-cost.html",
+        "keywords": (
+            "directory", "startups", "small business", "students", "teachers",
+            "educators", "freelancers", "entrepreneurs", "nonprofits",
+            "healthcare", "legal", "finance", "hr", "customer service",
+            "ecommerce", "e-commerce", "remote work", "real estate",
+        ),
+    },
+}
+
+_CANNIBALIZATION_STOPWORDS: set[str] = {
+    "2025", "2026", "2027", "the", "a", "an", "for", "and", "or", "to", "in",
+    "of", "with", "on", "your", "you", "best", "free", "top", "guide",
+    "complete", "review", "detailed", "what", "how", "why", "is", "are",
+    "which", "right", "actually", "get", "uses", "tools", "tool", "ai",
+    "picks", "compared", "comparison", "stack", "strategy", "month",
+}
 
 HIGH_INTENT_TITLE_PATTERNS: tuple[str, ...] = (
     "how to",
@@ -415,6 +506,10 @@ def build_blogger_labels(brief: dict, source_name: str, max_labels: int = 5) -> 
     article_type = _clean_text(brief.get("article_type", ""))
     add_label(article_type_map.get(article_type, "AI Tools"))
 
+    cluster = _clean_text(brief.get("cluster", ""))
+    if cluster and cluster in TOPICAL_CLUSTERS:
+        add_label(TOPICAL_CLUSTERS[cluster]["label"])
+
     primary_kw = _clean_text(brief.get("primary_keyword", ""))
     if primary_kw:
         add_label(primary_kw.title() if primary_kw.islower() else primary_kw)
@@ -549,3 +644,193 @@ def append_affiliate_disclosure(content: str, has_affiliate_link: bool) -> str:
     if "affiliate links" in content.lower():
         return content
     return disclosure + content
+
+
+def assign_topic_cluster(
+    title: str,
+    labels: list[str] | None = None,
+    text: str = "",
+) -> dict:
+    """Assign an article to one of the 6 core topical clusters by weighted keyword overlap."""
+    title_low = _clean_text(title).lower()
+    labels_low = " ".join(str(l).lower() for l in (labels or []))
+    text_low = _clean_text(text[:1200]).lower()
+
+    best_key = "ai_tools_hub"
+    best_score = -1.0
+
+    for key, info in TOPICAL_CLUSTERS.items():
+        score = 0.0
+        for kw in info["keywords"]:
+            pattern = rf"\b{re.escape(kw)}\b"
+            if re.search(pattern, title_low):
+                score += 3.0
+            if labels_low and re.search(pattern, labels_low):
+                score += 2.0
+            if text_low and re.search(pattern, text_low):
+                score += 0.5
+        if score > best_score:
+            best_score = score
+            best_key = key
+
+    chosen = TOPICAL_CLUSTERS[best_key]
+    return {
+        "cluster_key": best_key,
+        "cluster_name": chosen["name"],
+        "label": chosen["label"],
+        "pillar_title": chosen["pillar_title"],
+        "pillar_url": chosen["pillar_url"],
+    }
+
+
+def normalize_topic_tokens(text: str) -> set[str]:
+    """Extract normalized meaningful topic tokens for cannibalization comparison."""
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return {
+        w for w in words
+        if len(w) > 2 and w not in _CANNIBALIZATION_STOPWORDS
+    }
+
+
+def is_cannibalizing_existing(
+    title: str,
+    primary_keyword: str,
+    existing_posts: list[dict],
+    threshold: float = 0.72,
+) -> tuple[bool, str]:
+    """
+    Detect whether a proposed title/keyword substantially overlaps an existing post.
+    Returns (is_duplicate, matching_existing_title).
+    """
+    cand_title = _clean_text(title).lower()
+    cand_kw = _clean_text(primary_keyword).lower()
+    cand_tokens = normalize_topic_tokens(f"{title} {primary_keyword}")
+    if not cand_tokens:
+        return False, ""
+
+    for post in existing_posts:
+        if not isinstance(post, dict):
+            continue
+        ex_title = _clean_text(post.get("title", ""))
+        if not ex_title:
+            continue
+        ex_kw = _clean_text(post.get("primary_keyword", "")).lower()
+
+        if cand_title and cand_title == ex_title.lower():
+            return True, ex_title
+        if cand_kw and ex_kw and cand_kw == ex_kw:
+            return True, ex_title
+
+        ex_tokens = normalize_topic_tokens(f"{ex_title} {ex_kw}")
+        if not ex_tokens:
+            continue
+        overlap = len(cand_tokens & ex_tokens)
+        union = len(cand_tokens | ex_tokens)
+        min_len = min(len(cand_tokens), len(ex_tokens))
+        jaccard = overlap / union if union else 0.0
+        containment = overlap / min_len if min_len else 0.0
+
+        # Require both high Jaccard or near-total token containment on multi-token topics.
+        if jaccard >= threshold or (min_len >= 2 and containment >= 0.99 and jaccard >= 0.65):
+            return True, ex_title
+
+    return False, ""
+
+
+def check_keyword_density(
+    html_content: str,
+    primary_keyword: str,
+    max_density: float = 0.028,
+) -> tuple[float, bool]:
+    """
+    Calculate primary keyword density in plain text to prevent keyword stuffing.
+    Returns (density_ratio, is_excessive).
+    """
+    kw = _clean_text(primary_keyword).lower()
+    if not kw or not html_content:
+        return 0.0, False
+
+    plain = BeautifulSoup(html_content, "html.parser").get_text(" ", strip=True).lower()
+    words = re.findall(r"\b\w+\b", plain)
+    total_words = len(words)
+    if total_words < 50:
+        return 0.0, False
+
+    kw_words = len(kw.split())
+    occurrences = len(re.findall(rf"\b{re.escape(kw)}\b", plain))
+    density = (occurrences * kw_words) / total_words
+    return round(density, 4), density > max_density
+
+
+def discover_low_competition_keywords(
+    existing_posts: list[dict],
+    seed_topics: list[str] | None = None,
+    enable_network: bool = True,
+    max_results: int = 25,
+) -> list[dict]:
+    """
+    Discover long-tail, high-intent AI tool keywords with lower competition
+    using Google Autocomplete expansion, deduplicated against existing coverage.
+    """
+    seeds = seed_topics or [
+        "best free ai tool for",
+        "how to automate workflow with ai",
+        "zapier ai alternative free",
+        "cursor vs github copilot pricing",
+        "best open source coding llm local",
+        "elevenlabs free alternative open source",
+        "n8n ai agent tutorial",
+        "claude code workflow guide",
+    ]
+
+    raw_queries: list[str] = []
+    if enable_network:
+        for seed in seeds:
+            suggestions = fetch_google_autocomplete_suggestions(seed, max_results=6)
+            for s in suggestions:
+                if s.lower() not in {x.lower() for x in raw_queries}:
+                    raw_queries.append(s)
+    else:
+        raw_queries = list(seeds)
+
+    opportunities: list[dict] = []
+    for query in raw_queries:
+        if is_off_topic_candidate(query):
+            continue
+        is_dup, match_title = is_cannibalizing_existing(query, query, existing_posts)
+        if is_dup:
+            continue
+
+        word_count = len(query.split())
+        cluster = assign_topic_cluster(query)
+        q_low = query.lower()
+
+        # Score long-tail specificity & buyer/tutorial intent (lower competition).
+        intent_score = 0.0
+        if word_count >= 5:
+            intent_score += 2.5
+        elif word_count >= 4:
+            intent_score += 1.5
+        if any(p in q_low for p in ("how to", "tutorial", "workflow", "guide", "setup")):
+            intent_score += 2.0
+            intent_type = "tutorial"
+        elif any(p in q_low for p in ("vs", "alternative", "alternatives", "pricing", "free", "compare")):
+            intent_score += 2.2
+            intent_type = "commercial"
+        else:
+            intent_score += 1.0
+            intent_type = "informational"
+
+        opportunities.append({
+            "keyword": query,
+            "word_count": word_count,
+            "intent_type": intent_type,
+            "intent_score": round(intent_score, 2),
+            "cluster": cluster["cluster_key"],
+            "cluster_name": cluster["cluster_name"],
+            "pillar_url": cluster["pillar_url"],
+            "existing_overlap": match_title or None,
+        })
+
+    opportunities.sort(key=lambda x: x["intent_score"], reverse=True)
+    return opportunities[:max_results]

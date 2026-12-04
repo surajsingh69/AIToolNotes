@@ -56,17 +56,21 @@ from googleapiclient.discovery import build
 
 from seo_utils import (
     CURATED_AI_TOOL_SOURCES,
+    TOPICAL_CLUSTERS,
     append_affiliate_disclosure,
+    assign_topic_cluster,
     build_blogger_labels,
+    check_keyword_density,
     collect_keyword_suggestions,
     inject_contextual_inbody_links,
+    is_cannibalizing_existing,
     is_off_topic_candidate,
     load_affiliate_config,
     pre_score_candidate,
     seo_headline_score,
 )
 
-from google_indexing import notify_search_engines, add_urls_to_sitemap
+from google_indexing import notify_search_engines
 from social_syndication import syndicate_post, save_syndication_log
 
 
@@ -87,11 +91,11 @@ POSTED_FILE = os.path.join(BASE_DIR, "posted_titles.json")
 TOKEN_FILE = os.path.join(BASE_DIR, "token.json")
 CREDS_FILE = os.path.join(BASE_DIR, "credentials.json")
 
-MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "5"))
+MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "1"))
 
-# Evaluate more stories before selecting winners.
-RAW_CANDIDATE_LIMIT = 80
-MAX_EDITORIAL_CANDIDATES = 30
+# Evaluate stories thoroughly before selecting highest-value winner.
+RAW_CANDIDATE_LIMIT = 50
+MAX_EDITORIAL_CANDIDATES = 24
 
 INTERNAL_LINKS_PER_POST = 3
 
@@ -108,7 +112,7 @@ MAX_REWRITE_ATTEMPTS = 1
 # Deterministic pre-filter caps how many candidates reach expensive
 # editorial AI calls. MAX_EDITORIAL_CANDIDATES stays as the older/looser
 # cap used elsewhere; this is a stricter AI-call budget on top of it.
-MAX_AI_EDITORIAL_CANDIDATES = 15
+MAX_AI_EDITORIAL_CANDIDATES = 10
 
 MAX_SOURCE_FACTS = 12
 MAX_EVIDENCE_CHARS_PER_FACT = 300
@@ -116,7 +120,7 @@ MAX_EVIDENCE_CHARS_PER_FACT = 300
 MAX_ARTICLE_WORDS = 1600
 MIN_ARTICLE_WORDS = 650
 
-MAX_REVISION_ARTICLE_CHARS = 7500
+MAX_REVISION_ARTICLE_CHARS = 5500
 
 _ENV_AFFILIATE_ALIASES = {
     "notion": ["notion", "notion ai"],
@@ -784,7 +788,11 @@ def call_ai(messages, max_tokens):
             break
         except Exception as exc:
             err_str = str(exc)
-            if attempt == 0 and ("429" in err_str or "rate_limit" in err_str.lower()):
+            if (
+                attempt == 0
+                and ("429" in err_str or "rate_limit" in err_str.lower())
+                and "tokens per day" not in err_str.lower()
+            ):
                 print("  Groq TPM limit reached; waiting 20s before retry...")
                 time.sleep(20)
                 continue
@@ -1717,8 +1725,14 @@ def generate_article(
         revision_block = f"""
 QUALITY REVIEW TO FIX:
 
-{revision_feedback[:1800]}
+{revision_feedback[:1100]}
 """
+
+    passages_for_prompt = (
+        source_passages[:5]
+        if (previous_article and isinstance(source_passages, list))
+        else source_passages
+    )
 
     previous_article_block = ""
 
@@ -1767,7 +1781,7 @@ VERIFIED SOURCE PASSAGES:
 
 <BEGIN_PASSAGES>
 {json.dumps(
-    source_passages,
+    passages_for_prompt,
     ensure_ascii=False,
 )}
 <END_PASSAGES>
@@ -1842,7 +1856,7 @@ ARTICLE REQUIREMENTS:
 
 """
 
-    output_budget = 3200 if previous_article else 4000
+    output_budget = 2500 if previous_article else 3200
 
     raw = call_ai(
         [
@@ -2203,7 +2217,12 @@ def quality_check(
 
     article_excerpt = (
         article_html or ""
-    )[:11000]
+    )[:7000]
+    trimmed_passages = (
+        source_passages[:6]
+        if isinstance(source_passages, list)
+        else source_passages
+    )
 
     prompt = f"""
 You are the final evidence, quality,
@@ -2232,7 +2251,7 @@ EDITORIAL BRIEF:
 
 VERIFIED SOURCE PASSAGES:
 {json.dumps(
-    source_passages,
+    trimmed_passages,
     ensure_ascii=False,
 )}
 
@@ -2325,7 +2344,7 @@ Rules:
                     "content": prompt,
                 },
             ],
-            3000,
+            2800,
         )
     )
 
@@ -2822,6 +2841,21 @@ def inject_internal_links(
         if score >= 0.08
     ]
 
+    # Ensure topical cluster pillar link is included when relevant and non-self.
+    cluster_key = (editorial_brief or {}).get("cluster", "")
+    if cluster_key and cluster_key in TOPICAL_CLUSTERS:
+        pillar = TOPICAL_CLUSTERS[cluster_key]
+        pillar_url = pillar["pillar_url"]
+        if pillar_url != current_link and not any(
+            c.get("post_url") == pillar_url for c in picks
+        ):
+            picks.insert(0, {
+                "title": pillar["pillar_title"],
+                "post_url": pillar_url,
+                "primary_keyword": "",
+            })
+            picks = picks[:INTERNAL_LINKS_PER_POST]
+
     if not picks:
         return content
 
@@ -2904,6 +2938,7 @@ def append_source_attribution(
 def final_content_validation(
     content,
     source_url,
+    primary_keyword="",
 ):
     issues = []
 
@@ -2962,6 +2997,16 @@ def final_content_validation(
         ):
             issues.append(
                 "Unsafe URL scheme detected."
+            )
+
+    if primary_keyword:
+        density, stuffed = check_keyword_density(
+            content,
+            primary_keyword,
+        )
+        if stuffed:
+            issues.append(
+                f"Keyword stuffing detected for '{primary_keyword}' ({density:.2%})."
             )
 
     return issues
@@ -3059,6 +3104,7 @@ def build_candidate_pool(
     all_topics,
     posted_titles,
     posted_links,
+    posted_history=None,
 ):
     seen_titles = set()
     scored_pool = []
@@ -3092,6 +3138,15 @@ def build_candidate_pool(
             posted_titles,
         ):
             continue
+
+        if posted_history:
+            is_cannibal, _ = is_cannibalizing_existing(
+                title,
+                "",
+                posted_history,
+            )
+            if is_cannibal:
+                continue
 
         if is_off_topic_candidate(title, link):
             continue
@@ -3187,6 +3242,7 @@ def main(argv=None):
         all_topics,
         posted_titles,
         posted_links,
+        posted_history=posted,
     )
 
     print(
@@ -3207,10 +3263,10 @@ def main(argv=None):
     # -----------------------------------------------------------------------
 
     analyzed_candidates = []
-    eval_limit = min(len(candidate_pool), MAX_AI_EDITORIAL_CANDIDATES)
+    eval_limit = min(len(candidate_pool), MAX_AI_EDITORIAL_CANDIDATES, max(5, max_posts * 5))
 
     for index, topic_data in enumerate(
-        candidate_pool[:MAX_AI_EDITORIAL_CANDIDATES],
+        candidate_pool[:eval_limit],
         1,
     ):
         title = topic_data[
@@ -3324,6 +3380,21 @@ def main(argv=None):
                     "Editorial gate.",
                 )
             )
+            continue
+
+        cluster_info = assign_topic_cluster(
+            title,
+            text=brief.get("story_summary", ""),
+        )
+        brief["cluster"] = cluster_info["cluster_key"]
+
+        is_kw_dup, dup_match = is_cannibalizing_existing(
+            title,
+            brief.get("primary_keyword", ""),
+            posted,
+        )
+        if is_kw_dup:
+            print(f"  SKIP: cannibalizes existing post '{dup_match[:70]}'.")
             continue
 
         analyzed_candidates.append(
@@ -3618,6 +3689,7 @@ def main(argv=None):
                 final_content_validation(
                     article,
                     source_url,
+                    primary_keyword=brief.get("primary_keyword", ""),
                 )
             )
 
@@ -3705,6 +3777,12 @@ def main(argv=None):
                 "primary_keyword":
                     brief.get(
                         "primary_keyword",
+                        "",
+                    ),
+
+                "cluster":
+                    brief.get(
+                        "cluster",
                         "",
                     ),
 
@@ -3816,17 +3894,6 @@ def main(argv=None):
             save_syndication_log(syndication_results)
         except Exception as log_err:
             print(f"  [Syndication Log] Non-fatal: {log_err}")
-
-    # Commit sitemap changes
-    if published_this_run > 0 and not args.dry_run:
-        try:
-            new_urls = [
-                p["post_url"] for p in posted[-published_this_run:]
-                if p.get("post_url")
-            ]
-            add_urls_to_sitemap(new_urls)
-        except Exception as sm_err:
-            print(f"  [Sitemap Update] Non-fatal: {sm_err}")
 
     print(
         f"\nDone. Published "

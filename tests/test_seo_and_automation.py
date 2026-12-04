@@ -10,6 +10,7 @@ import blog_automation as ba
 import seo_utils
 import setup_blogger_adsense as sba
 import google_indexing as gi
+import seo_growth_engine as sge
 import social_syndication as ss
 
 
@@ -182,53 +183,141 @@ class TestBloggerAdsenseSetup(unittest.TestCase):
         service.posts().revert.assert_called_once_with(blogId="blog-123", postId="1")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestGoogleIndexing(unittest.TestCase):
     def test_load_sitemap_urls(self):
         """Verify sitemap URL parsing from the actual sitemap.xml."""
         urls = gi.load_sitemap_urls()
-        # The repo has 100+ URLs in sitemap.xml
         self.assertGreater(len(urls), 50)
         self.assertTrue(all(u.startswith("https://") for u in urls))
 
-    def test_add_urls_to_sitemap_deduplicates(self):
-        """Adding existing URLs should not create duplicates."""
+    def test_sync_local_sitemap_snapshot_deduplicates(self):
+        """Writing local sitemap backup snapshot should deduplicate URLs."""
         import tempfile
-        import xml.etree.ElementTree as ET
 
         with tempfile.NamedTemporaryFile(suffix=".xml", delete=False, mode="w") as f:
-            f.write(
-                '<?xml version="1.0" encoding="UTF-8"?>'
-                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                '<url><loc>https://example.com/post1</loc></url>'
-                '</urlset>'
-            )
             tmp_path = f.name
 
         try:
-            added = gi.add_urls_to_sitemap(
-                ["https://example.com/post1", "https://example.com/post2"],
+            count = gi.sync_local_sitemap_snapshot(
+                [
+                    "https://example.com/post1",
+                    "https://example.com/post2",
+                    "https://example.com/post1",
+                ],
                 sitemap_path=tmp_path,
             )
-            self.assertEqual(added, ["https://example.com/post2"])
+            self.assertEqual(count, 2)
             final_urls = gi.load_sitemap_urls(tmp_path)
             self.assertEqual(len(final_urls), 2)
         finally:
             os.unlink(tmp_path)
 
-    def test_ping_search_engines_no_crash(self):
-        """Ping endpoints should not raise even if network is down."""
+    def test_verify_live_post_indexable_handles_offline(self):
+        """verify_live_post_indexable should degrade safely when network fails."""
         with patch("google_indexing.requests.get", side_effect=OSError("offline")):
-            gi.ping_search_engines(sitemap_url="https://example.com/sitemap.xml")
+            res = gi.verify_live_post_indexable("https://aitoolnotes.blogspot.com/test.html")
+            self.assertFalse(res["indexable"])
+            self.assertEqual(res["http_status"], 0)
 
-    def test_indexnow_graceful_without_key(self):
-        """IndexNow should return False and not crash without a key."""
-        with patch.object(gi, "INDEXNOW_KEY", ""):
-            result = gi.submit_indexnow(["https://example.com/post1"])
-            self.assertFalse(result)
+    def test_bing_submission_skips_without_key(self):
+        with patch.object(gi, "BING_API_KEY", ""):
+            self.assertFalse(gi.submit_to_bing_webmaster(["https://example.com/a"]))
+
+
+class TestTopicalClustersAndGrowthEngine(unittest.TestCase):
+    def test_rejects_non_ai_invoicing_crypto_roundup(self):
+        self.assertTrue(
+            seo_utils.is_off_topic_candidate(
+                "From PayPal to Crypto: 2027's Best Invoicing Software Compared",
+                "https://zapier.com/blog/best-invoicing-software/",
+            )
+        )
+
+    def test_assign_topic_cluster_routes_correctly(self):
+        c1 = seo_utils.assign_topic_cluster("Migrate Pipedream Workflows to Zapier")
+        self.assertEqual(c1["cluster_key"], "ai_automation")
+        c2 = seo_utils.assign_topic_cluster("Best Free AI Coding Assistants for Developers")
+        self.assertEqual(c2["cluster_key"], "ai_coding")
+
+    def test_cannibalization_guard_catches_near_duplicates(self):
+        existing = [
+            {
+                "title": "Best Free AI Tools for Teachers 2026",
+                "primary_keyword": "free ai tools for teachers",
+            }
+        ]
+        dup, matched = seo_utils.is_cannibalizing_existing(
+            "Free AI Tools for Teachers in 2026",
+            "free ai tools for teachers",
+            existing,
+        )
+        self.assertTrue(dup)
+        self.assertEqual(matched, "Best Free AI Tools for Teachers 2026")
+
+        not_dup, _ = seo_utils.is_cannibalizing_existing(
+            "n8n vs Zapier Pricing Breakdown",
+            "n8n vs zapier pricing",
+            existing,
+        )
+        self.assertFalse(not_dup)
+
+    def test_keyword_stuffing_guard_flags_excess_density(self):
+        stuffed_html = "<p>" + " ".join(["cursor pricing"] * 25 + ["normal text words"] * 10) + "</p>"
+        density, is_stuffed = seo_utils.check_keyword_density(stuffed_html, "cursor pricing")
+        self.assertTrue(is_stuffed)
+        self.assertGreater(density, 0.028)
+
+    def test_repair_post_html_and_links_cleans_dead_and_404_links(self):
+        dead_url = "https://aitoolnotes.blogspot.com/2026/10/empty-post.html"
+        broken_url = "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-tools-2026.html"
+        live_pillar = "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-tools-2026-top-50-no-cost.html"
+        html_in = (
+            "<h1>Old Inline Heading</h1>"
+            "<p>Check <a href=\"" + broken_url + "\">Top AI Tools</a>.</p>"
+            "<h2>Related AI Tool Guides</h2>"
+            "<ul><li><a href=\"" + dead_url + "\">Empty Page</a></li></ul>"
+        )
+        live_peers = [
+            {
+                "id": "1",
+                "title": "Best Free AI Tools 2026: Top 50+ No-Cost AI Assistants Tested This Year",
+                "url": live_pillar,
+                "labels": ["Free AI Tools"],
+            },
+            {
+                "id": "2",
+                "title": "Best Free AI Coding Assistants 2026: Top 10 Tools for Developers",
+                "url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
+                "labels": ["AI Coding"],
+            },
+        ]
+        out_html, out_labels, notes = sge.repair_post_html_and_links(
+            raw_html=html_in,
+            title="AI Coding Agents Guide",
+            post_url="https://aitoolnotes.blogspot.com/2026/11/ai-coding-agents.html",
+            labels=[],
+            live_nonempty_posts=live_peers,
+            dead_urls={dead_url},
+            url_remap={broken_url: live_pillar},
+        )
+        self.assertNotIn("<h1>", out_html)
+        self.assertNotIn(dead_url, out_html)
+        self.assertIn(live_pillar, out_html)
+        self.assertIn("AI Coding", out_labels)
+        self.assertTrue(any("remapped" in n for n in notes))
+
+    def test_discover_low_competition_keywords_offline(self):
+        gaps = seo_utils.discover_low_competition_keywords(
+            existing_posts=[{"title": "Claude Code Workflow Guide"}],
+            seed_topics=[
+                "Claude Code Workflow Guide",
+                "how to automate invoice extraction with ai free",
+            ],
+            enable_network=False,
+        )
+        kws = [g["keyword"] for g in gaps]
+        self.assertNotIn("Claude Code Workflow Guide", kws)
+        self.assertIn("how to automate invoice extraction with ai free", kws)
 
 
 class TestSocialSyndication(unittest.TestCase):
