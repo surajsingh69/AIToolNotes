@@ -100,6 +100,26 @@
     "existing_overlap": null
   },
   {
+    "keyword": "how to automate your workflow with ai",
+    "word_count": 7,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "how to automate workflow using ai",
+    "word_count": 6,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
     "keyword": "what is an automated workflow",
     "word_count": 5,
     "intent_type": "tutorial",
