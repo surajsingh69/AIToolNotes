@@ -358,5 +358,38 @@
         "Updated 'n8n vs Power Automate: Which Automation Platform Wins in 2026': removed 2 dead link(s), added 3 cluster internal link(s)"
       ]
     }
+  },
+  {
+    "date": "2026-12-07",
+    "timestamp": "2026-12-07T18:50:32.049270+00:00",
+    "live_posts": 82,
+    "empty_posts": 0,
+    "nonempty_posts": 82,
+    "avg_words": 1003,
+    "zero_internal_links": 0,
+    "unlabeled_posts": 0,
+    "broken_404_links": 0,
+    "links_to_empty": 0,
+    "duplicate_clusters": 0,
+    "cluster_distribution": {
+      "ai_automation": 12,
+      "ai_coding": 12,
+      "ai_writing_marketing": 22,
+      "ai_image_design": 7,
+      "ai_video_audio": 11,
+      "ai_tools_hub": 18
+    },
+    "ga4_installed": false,
+    "gsc_clicks": 0,
+    "gsc_impressions": 0,
+    "keyword_opportunities_found": 23,
+    "repairs": {
+      "reverted_empty": 0,
+      "reverted_duplicates": 0,
+      "reverted_offtopic": 0,
+      "repaired_pages": 0,
+      "updated_posts": 0,
+      "actions": []
+    }
   }
 ]
