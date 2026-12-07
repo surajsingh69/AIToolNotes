@@ -874,5 +874,48 @@
     ],
     "hook_strategy": "Open with a relatable scenario: spending hours chasing late payments after manually creating Google Docs invoices, then introduce Zapier’s tested solutions as the shortcut.",
     "evidence_facts": 12
+  },
+  {
+    "title": "n8n vs Power Automate: Which Automation Platform Wins in 2026",
+    "original_title": "n8n vs. Power Automate: Which is best? [2026]",
+    "link": "https://zapier.com/blog/n8n-vs-power-automate",
+    "post_url": "https://aitoolnotes.blogspot.com/2026/12/n8n-vs-power-automate-which-automation.html",
+    "source": "Zapier AI",
+    "labels": [
+      "AI Updates",
+      "AI Automation",
+      "n8n vs Power Automate",
+      "Automation Platform Comparison",
+      "Power Automate pricing"
+    ],
+    "published": "Thu, 03 Dec 2026 06:00:00 GMT",
+    "published_at": "2026-12-07T00:02:48.125726+00:00",
+    "quality_score": 8.1,
+    "engagement_score": 7.0,
+    "editorial_score": 8.48,
+    "article_type": "news_explainer",
+    "search_intent": "compare n8n vs Power Automate, choose automation platform, n8n vs Power Automate pricing, AI capabilities in workflow tools",
+    "primary_keyword": "n8n vs Power Automate",
+    "cluster": "ai_automation",
+    "secondary_keywords": [
+      "automation platform comparison",
+      "Power Automate pricing",
+      "n8n pricing",
+      "AI automation",
+      "RPA desktop flows"
+    ],
+    "commercial_intent": "low",
+    "evergreen_potential": 8,
+    "useful_angle": "A decision‑making guide that maps organization profiles (developer‑centric vs Microsoft‑centric, need for RPA, AI ambitions, budget constraints) to the strengths and trade‑offs of n8n and Power Automate, complemented by a concise side‑by‑side comparison table.",
+    "content_gap": "The source provides narrative comparisons but lacks a ready‑to‑use visual table, decision checklist, and concise pros/cons list that readers can quickly apply to their own evaluation process.",
+    "reader_questions": [
+      "What are the main differences in integration coverage between n8n and Power Automate?",
+      "How do the pricing models compare for small teams versus enterprise deployments?",
+      "Which platform offers more flexible AI integration options?",
+      "Do I need developer resources to get started with n8n?",
+      "Can Power Automate automate legacy desktop applications that have no API?"
+    ],
+    "hook_strategy": "Open with a relatable scenario: a mid‑size tech company torn between letting developers build custom API workflows or empowering business users with Microsoft‑centric automation, then promise a clear roadmap to decide.",
+    "evidence_facts": 12
   }
 ]
