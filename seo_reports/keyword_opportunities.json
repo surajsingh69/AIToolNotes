@@ -1,15 +1,5 @@
 [
   {
-    "keyword": "best free ai tool for powerpoint presentation",
-    "word_count": 7,
-    "intent_type": "commercial",
-    "intent_score": 4.7,
-    "cluster": "ai_writing_marketing",
-    "cluster_name": "AI Writing, SEO & Marketing",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-marketing-tools-2026-best-picks.html",
-    "existing_overlap": null
-  },
-  {
     "keyword": "best free ai tool for image generation",
     "word_count": 7,
     "intent_type": "commercial",
@@ -17,6 +7,16 @@
     "cluster": "ai_image_design",
     "cluster_name": "AI Image & Design Tools",
     "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best free ai tool for powerpoint presentation",
+    "word_count": 7,
+    "intent_type": "commercial",
+    "intent_score": 4.7,
+    "cluster": "ai_writing_marketing",
+    "cluster_name": "AI Writing, SEO & Marketing",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-marketing-tools-2026-best-picks.html",
     "existing_overlap": null
   },
   {
@@ -100,8 +100,8 @@
     "existing_overlap": null
   },
   {
-    "keyword": "what is an automated workflow",
-    "word_count": 5,
+    "keyword": "how to automate your workflow with ai",
+    "word_count": 7,
     "intent_type": "tutorial",
     "intent_score": 4.5,
     "cluster": "ai_automation",
@@ -110,7 +110,17 @@
     "existing_overlap": null
   },
   {
-    "keyword": "n8n ai agent tutorial pdf",
+    "keyword": "how to automate workflow using ai",
+    "word_count": 6,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "what is an automated workflow",
     "word_count": 5,
     "intent_type": "tutorial",
     "intent_score": 4.5,
@@ -151,6 +161,16 @@
   },
   {
     "keyword": "n8n ai agent tools tutorial",
+    "word_count": 5,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "n8n rag ai agent tutorial",
     "word_count": 5,
     "intent_type": "tutorial",
     "intent_score": 4.5,
