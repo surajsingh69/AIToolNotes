@@ -1,15 +1,5 @@
 [
   {
-    "keyword": "best free ai tool for image generation",
-    "word_count": 7,
-    "intent_type": "commercial",
-    "intent_score": 4.7,
-    "cluster": "ai_image_design",
-    "cluster_name": "AI Image & Design Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
-    "existing_overlap": null
-  },
-  {
     "keyword": "best free ai tool for powerpoint presentation",
     "word_count": 7,
     "intent_type": "commercial",
@@ -17,6 +7,16 @@
     "cluster": "ai_writing_marketing",
     "cluster_name": "AI Writing, SEO & Marketing",
     "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-marketing-tools-2026-best-picks.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best free ai tool for image generation",
+    "word_count": 7,
+    "intent_type": "commercial",
+    "intent_score": 4.7,
+    "cluster": "ai_image_design",
+    "cluster_name": "AI Image & Design Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
     "existing_overlap": null
   },
   {
@@ -50,13 +50,13 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for interior design",
-    "word_count": 7,
+    "keyword": "best free ai tool for resume",
+    "word_count": 6,
     "intent_type": "commercial",
     "intent_score": 4.7,
-    "cluster": "ai_image_design",
-    "cluster_name": "AI Image & Design Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
+    "cluster": "ai_writing_marketing",
+    "cluster_name": "AI Writing, SEO & Marketing",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-marketing-tools-2026-best-picks.html",
     "existing_overlap": null
   },
   {
@@ -207,6 +207,16 @@
     "cluster": "ai_automation",
     "cluster_name": "AI Automation & Workflows",
     "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "claude code workflow tutorial",
+    "word_count": 4,
+    "intent_type": "tutorial",
+    "intent_score": 3.5,
+    "cluster": "ai_coding",
+    "cluster_name": "AI Coding & Developer Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
     "existing_overlap": null
   },
   {
