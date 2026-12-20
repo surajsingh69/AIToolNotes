@@ -1,35 +1,5 @@
 [
   {
-    "keyword": "best free ai tool for image generation",
-    "word_count": 7,
-    "intent_type": "commercial",
-    "intent_score": 4.7,
-    "cluster": "ai_image_design",
-    "cluster_name": "AI Image & Design Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
-    "existing_overlap": null
-  },
-  {
-    "keyword": "best free ai tool for interior design",
-    "word_count": 7,
-    "intent_type": "commercial",
-    "intent_score": 4.7,
-    "cluster": "ai_image_design",
-    "cluster_name": "AI Image & Design Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
-    "existing_overlap": null
-  },
-  {
-    "keyword": "best free ai tool for photo editing",
-    "word_count": 7,
-    "intent_type": "commercial",
-    "intent_score": 4.7,
-    "cluster": "ai_image_design",
-    "cluster_name": "AI Image & Design Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
-    "existing_overlap": null
-  },
-  {
     "keyword": "best free ai tool for powerpoint presentation",
     "word_count": 7,
     "intent_type": "commercial",
@@ -40,13 +10,23 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for clipping videos",
+    "keyword": "best free ai tool for image generation",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
-    "cluster": "ai_automation",
-    "cluster_name": "AI Automation & Workflows",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "cluster": "ai_image_design",
+    "cluster_name": "AI Image & Design Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best free ai tool for resume building",
+    "word_count": 7,
+    "intent_type": "commercial",
+    "intent_score": 4.7,
+    "cluster": "ai_writing_marketing",
+    "cluster_name": "AI Writing, SEO & Marketing",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-marketing-tools-2026-best-picks.html",
     "existing_overlap": null
   },
   {
@@ -57,6 +37,26 @@
     "cluster": "ai_coding",
     "cluster_name": "AI Coding & Developer Tools",
     "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best free ai tool for landscape design",
+    "word_count": 7,
+    "intent_type": "commercial",
+    "intent_score": 4.7,
+    "cluster": "ai_image_design",
+    "cluster_name": "AI Image & Design Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/free-ai-image-generator-best-tools.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best free ai tool for roblox studio",
+    "word_count": 7,
+    "intent_type": "commercial",
+    "intent_score": 4.7,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
     "existing_overlap": null
   },
   {
@@ -170,6 +170,16 @@
     "existing_overlap": null
   },
   {
+    "keyword": "claude code dynamic workflow tutorial",
+    "word_count": 5,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_coding",
+    "cluster_name": "AI Coding & Developer Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
+    "existing_overlap": null
+  },
+  {
     "keyword": "open source word alternatives",
     "word_count": 4,
     "intent_type": "commercial",
@@ -191,6 +201,16 @@
   },
   {
     "keyword": "best open source coding llm to run locally",
+    "word_count": 8,
+    "intent_type": "informational",
+    "intent_score": 3.5,
+    "cluster": "ai_coding",
+    "cluster_name": "AI Coding & Developer Tools",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "best open source local llm for coding 2026",
     "word_count": 8,
     "intent_type": "informational",
     "intent_score": 3.5,
