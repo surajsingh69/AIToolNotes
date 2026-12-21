@@ -1004,5 +1004,47 @@
     ],
     "hook_strategy": "Emphasize the March 31 2027 data‑export deadline and the risk of losing automations if users don’t act now.",
     "evidence_facts": 12
+  },
+  {
+    "title": "ChatGPT + Zapier: Build, Run, and Optimize Automated Workflows",
+    "original_title": "ChatGPT automation: How to use the Zapier ChatGPT integration (GPT-6 + more)",
+    "link": "https://zapier.com/blog/automate-chatgpt",
+    "post_url": "https://aitoolnotes.blogspot.com/2026/12/chatgpt-zapier-build-run-and-optimize.html",
+    "source": "Zapier AI",
+    "labels": [
+      "AI Updates",
+      "AI Automation",
+      "ChatGPT Zapier integration",
+      "Zapier MCP",
+      "AI by Zapier"
+    ],
+    "published": "Fri, 18 Dec 2026 07:00:00 GMT",
+    "published_at": "2026-12-21T14:35:25.356170+00:00",
+    "quality_score": 8.0,
+    "engagement_score": 7.0,
+    "editorial_score": 8.08,
+    "article_type": "news_explainer",
+    "search_intent": "how to automate ChatGPT with Zapier",
+    "primary_keyword": "ChatGPT Zapier integration",
+    "cluster": "ai_automation",
+    "secondary_keywords": [
+      "Zapier MCP",
+      "AI by Zapier",
+      "automate ChatGPT responses",
+      "Zapier workflow automation",
+      "ChatGPT automation tools"
+    ],
+    "commercial_intent": "low",
+    "evergreen_potential": 7,
+    "useful_angle": "A practical explainer that walks readers through setting up Zapier MCP, shows real‑world prompt examples, and clarifies how AI steps save tokens while Zapier handles reliability.",
+    "content_gap": "Existing guides cover basic Zapier setup but rarely explain how AI steps reduce token usage, the safety model of keeping credentials in Zapier, and the concrete differences between scheduled ChatGPT tasks and Zapier‑triggered automations.",
+    "reader_questions": [
+      "How do I install the Zapier plugin in ChatGPT?",
+      "What kinds of tasks can ChatGPT build as Zaps?",
+      "How does Zapier handle failed steps and token costs?",
+      "When should I use AI by Zapier versus a regular Zap step?"
+    ],
+    "hook_strategy": "Open with a relatable scenario: a sales rep spends hours triaging leads, then shows how a single ChatGPT prompt creates a Zap that does it automatically, saving time and tokens.",
+    "evidence_facts": 12
   }
 ]
