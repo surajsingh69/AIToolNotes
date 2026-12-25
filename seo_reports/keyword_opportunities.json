@@ -10,7 +10,7 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for resume building",
+    "keyword": "best free ai tool for powerpoint presentation",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
@@ -20,7 +20,7 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for powerpoint presentation",
+    "keyword": "best free ai tool for resume building",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
@@ -40,7 +40,7 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for landscape design",
+    "keyword": "best free ai tool for photo editing",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
@@ -50,7 +50,7 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best free ai tool for interior design",
+    "keyword": "best free ai tool for landscape design",
     "word_count": 7,
     "intent_type": "commercial",
     "intent_score": 4.7,
@@ -92,6 +92,36 @@
   {
     "keyword": "how to automate workflows with ai agents",
     "word_count": 7,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "automate your workflow with ai",
+    "word_count": 5,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "how to automate my workflow with ai",
+    "word_count": 7,
+    "intent_type": "tutorial",
+    "intent_score": 4.5,
+    "cluster": "ai_automation",
+    "cluster_name": "AI Automation & Workflows",
+    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
+    "existing_overlap": null
+  },
+  {
+    "keyword": "how to automate workflow using ai",
+    "word_count": 6,
     "intent_type": "tutorial",
     "intent_score": 4.5,
     "cluster": "ai_automation",
@@ -210,39 +240,9 @@
     "existing_overlap": null
   },
   {
-    "keyword": "best open source coding llm to run locally",
-    "word_count": 8,
-    "intent_type": "informational",
-    "intent_score": 3.5,
-    "cluster": "ai_coding",
-    "cluster_name": "AI Coding & Developer Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
-    "existing_overlap": null
-  },
-  {
     "keyword": "best open source local llm for coding 2026",
     "word_count": 8,
     "intent_type": "informational",
-    "intent_score": 3.5,
-    "cluster": "ai_coding",
-    "cluster_name": "AI Coding & Developer Tools",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/best-free-ai-coding-assistants-2026-top.html",
-    "existing_overlap": null
-  },
-  {
-    "keyword": "n8n ai agent guide",
-    "word_count": 4,
-    "intent_type": "tutorial",
-    "intent_score": 3.5,
-    "cluster": "ai_automation",
-    "cluster_name": "AI Automation & Workflows",
-    "pillar_url": "https://aitoolnotes.blogspot.com/2026/11/n8n-vs-make-vs-zapier-which-automation.html",
-    "existing_overlap": null
-  },
-  {
-    "keyword": "claude code workflow tutorial",
-    "word_count": 4,
-    "intent_type": "tutorial",
     "intent_score": 3.5,
     "cluster": "ai_coding",
     "cluster_name": "AI Coding & Developer Tools",
