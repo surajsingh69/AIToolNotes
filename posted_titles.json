@@ -1046,5 +1046,47 @@
     ],
     "hook_strategy": "Open with a relatable scenario: a sales rep spends hours triaging leads, then shows how a single ChatGPT prompt creates a Zap that does it automatically, saving time and tokens.",
     "evidence_facts": 12
+  },
+  {
+    "title": "Zapier’s Benchmarks Reveal How Claude’s Four Models Stack Up",
+    "original_title": "Claude models: Fable vs. Opus vs. Sonnet vs. Haiku",
+    "link": "https://zapier.com/blog/claude-models",
+    "post_url": "https://aitoolnotes.blogspot.com/2026/12/zapiers-benchmarks-reveal-how-claudes.html",
+    "source": "Zapier AI",
+    "labels": [
+      "AI Updates",
+      "AI Automation",
+      "Claude model comparison",
+      "Claude Haiku",
+      "Claude Sonnet"
+    ],
+    "published": "Tue, 22 Dec 2026 04:00:00 GMT",
+    "published_at": "2026-12-27T12:55:57.640712+00:00",
+    "quality_score": 8.35,
+    "engagement_score": 8.0,
+    "editorial_score": 8.15,
+    "article_type": "news_explainer",
+    "search_intent": "compare Claude models and decide which one fits my use case",
+    "primary_keyword": "Claude model comparison",
+    "cluster": "ai_automation",
+    "secondary_keywords": [
+      "Claude Haiku",
+      "Claude Sonnet",
+      "Claude Opus",
+      "Claude Fable",
+      "Zapier AutomationBench"
+    ],
+    "commercial_intent": "low",
+    "evergreen_potential": 7,
+    "useful_angle": "A practical decision‑framework that maps common business tasks to the most cost‑effective Claude model, backed by the source’s benchmark data and pricing.",
+    "content_gap": "Existing coverage lists model features but lacks a side‑by‑side performance table, clear cost‑per‑task analysis, and concrete guidance on matching tasks to models.",
+    "reader_questions": [
+      "What are the cost differences between Claude’s models?",
+      "How do the models perform on real‑world workflow benchmarks?",
+      "Which model is best for coding versus simple classification?",
+      "Can I mix models within a single Zapier workflow?"
+    ],
+    "hook_strategy": "Open with a common scenario: “You need to automate ticket routing at 10 k requests per day—should you pick the cheapest model or the most capable one?” then promise a clear match‑up.",
+    "evidence_facts": 10
   }
 ]
